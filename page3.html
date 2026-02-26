@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>HAPPY BIRTHDAY - Page 3</title>
+
+<style>
+    html, body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .page {
+        width: 100vw;
+        height: 100vh;
+        background-image: url("page3.png");
+        background-size: 85%;
+        background-repeat: no-repeat;
+        background-position: center;
+        cursor: pointer;
+        transform-origin: center center;
+    }
+
+    .spin {
+        animation: spinAnimation 4s ease-in-out forwards;
+    }
+
+    @keyframes spinAnimation {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(2880deg); } /* 8 spins */
+    }
+</style>
+</head>
+
+<body>
+
+<div class="page" onclick="startParty()"></div>
+
+<audio id="birthdaySong" src="song.mp3"></audio>
+
+<script>
+function startParty() {
+    const page = document.querySelector(".page");
+    const song = document.getElementById("birthdaySong");
+
+    // prevent double clicking
+    page.onclick = null;
+
+    // start music
+    song.play();
+
+    // start spin
+    page.classList.add("spin");
+
+    // stay on this page until music finishes
+    song.onended = function() {
+        console.log("Music ended! Page stays here.");
+    };
+}
+</script>
+
+</body>
+</html>
